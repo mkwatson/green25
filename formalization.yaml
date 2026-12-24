@@ -16,10 +16,25 @@ classification:
   msc2020: [11B30, 05D10]
 sources:
   - title: "The first failure in Green’s Problem 25"
-    type: original-proof
-    relationship: other
-    location: "GREEN25.pdf, Theorem 1, upper bound and Sections 2 and 3"
+    authors: ["Mark Watson"]
+    id: "https://doi.org/10.5281/zenodo.25589782"
+    type: preprint
+    relationship: formalizes
+    location: "GREEN25.pdf, Theorem 1 and Sections 2 and 3"
     note: "Companion account of this construction. Priority has not been established."
+  - title: "Restricted sums in a partition of an interval"
+    authors: ["Mark Watson"]
+    id: "https://github.com/mkwatson/green25/blob/main/NOTE.md"
+    type: preprint
+    relationship: adapts
+    location: "NOTE.md, Section 1"
+    note: >-
+      Earlier note by the same author. It obtains the same asymptotic order
+      from L = 10 · 2^40 by a covering argument within one distance range.
+      The submitted construction reuses that covering argument. The
+      formalization extends the bound to L ≥ 2^40, makes the dependence on
+      the class count cubic by separating short pairs first, and proves
+      failure for every admissible class count above the cutoff.
   - title: "100 open problems"
     authors: ["Ben Green"]
     id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25"

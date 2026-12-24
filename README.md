@@ -8,7 +8,7 @@ K(N)\le 2^{8L^{2/3}t^{1/3}}.
 $$
 More precisely, some integer $b\ge0$ satisfies $b^3\le512L^2t$ and $2^b\le N$, and every $2^b\le k\le N$ admits such a partition into exactly $k$ classes.
 
-The [paper](GREEN25.pdf) also gives a lower bound and a power saving for larger palettes. The comparison with Raghavan uses an external theorem. The order of growth of $K(N)$ remains open.
+The [paper](GREEN25.pdf) also gives a lower bound and a power saving for larger palettes. The comparison with Raghavan uses an external theorem. The order of growth of $K(N)$ remains open. An [earlier note](NOTE.md) gives the first version of the covering argument.
 
 ## Verification
 
