@@ -51,22 +51,22 @@ Building on `Cslib.Combinatorics.Additive.TorusBohr`, `Cslib.Fourier`, `Transfer
 `Finset` Hölder inequalities, the proof proceeds in six stages over `G := Fin n → ZMod M`
 (for any `n : ℕ` and odd `M : ℕ`):
 
-1. **Bourgain regular Bohr sets**: symmetry, subadditivity, exact `2`-dilation via `halfG`,
+1. Bourgain regular Bohr sets: symmetry, subadditivity, exact `2`-dilation via `halfG`,
    Dirichlet pigeonhole volume lower bound `|G| · (ρ / 2) ^ d`, `4 ^ d` doubling bound,
    existence of regular scales via minimal finite interval subcovers, and translation symmetric
    difference `|B Δ (B + y)| ≤ 200 d η |B|`.
-2. **Three-scale alignment and shift-before-Hölder lifting**: reduces `ThreeAPFree` to either an
+2. Three-scale alignment and shift-before-Hölder lifting: reduces `ThreeAPFree` to either an
    immediate density increment on a regular sub-Bohr set or an `L^{p₁}` lower bound
    `‖f₂ *_{B₂} f₂‖_{L^{p₁}(R₁ × R₂)} > 1 / 2` with zero `L²` radius loss.
-3. **Exact local spectral positivity and repaired binomial unbalancing**: proves
+3. Exact local spectral positivity and repaired binomial unbalancing: proves
    `𝔼_{r, r' ∈ R}[(g ∘_{B₂} g)(r - r') ^ q] ≥ 0` for all `q : ℕ` (odd and even) and lifts via
    the positive shift `0 < 3 / 56 ≤ 9 / 8 + (f₂ ∘ f₂)(z) ≤ (a₂ ∘ a₂)(z) + 1 / 4` and Minkowski
    to `‖a₂ ∘_{B₂} a₂‖_{L^{p₂}(R × R)} > 17 / 16` at `p₂ = 8 p₁`.
-4. **Local dependent random choice (sifting)**: finds dense `S ⊆ R` with
+4. Local dependent random choice (sifting): finds dense `S ⊆ R` with
    `> 127 / 128` of pairs `(s, s') ∈ S²` landing in the heavy set `{z : (a₂ ∘ a₂)(z) > 33 / 32}`.
-5. **Sub-Gaussian Khintchine and `k₂`-fold local Croot–Sisask almost-periodicity**: extracts
+5. Sub-Gaussian Khintchine and `k₂`-fold local Croot–Sisask almost-periodicity: extracts
    `T₀ ⊆ R'` and `z₀ ∈ G` with `𝔼_{t, t' ∈ T₀^{k₂}}[(a₂ ∘ a₂)(z₀ + ∑ t - ∑ t')] > 1 + 1 / 128`.
-6. **Smoothed Riesz-product local Chang and Bohr density increment**: convolves
+6. Smoothed Riesz-product local Chang and Bohr density increment: convolves
    `W := μ_{R⁺} *_G μ_{B₁}^{(2 q)}` to eliminate all `2 ^ d` and factorial losses, bounds maximal
    `θ`-dissociated subsets of the large spectrum `Δ` via `log (1 + u) ≥ u - u ^ 2` on
    `[-1 / 4, 1 / 4]`, and extracts a `(1 + 2 ^ (-22))`-factor density increment on a regular Bohr
@@ -75,10 +75,10 @@ Building on `Cslib.Combinatorics.Additive.TorusBohr`, `Cslib.Fourier`, `Transfer
 
 ## Scope and complementary regimes
 
-* **Explicit constants and self-contained proof:** The closed-form constants `2 ^ 117`
+* Explicit constants and self-contained proof: The closed-form constants `2 ^ 117`
   (`= (2 ^ 13) ^ 9`) and `2 ^ (-13)`, plus the smoothed Riesz-product local Chang step, are
   derived directly over Mathlib and `Cslib.Fourier`.
-* **Complementary regime vs. polynomial-method cap-set bounds:** For a fixed small odd prime `p`
+* Complementary regime vs. polynomial-method cap-set bounds: For a fixed small odd prime `p`
   and large dimension `n`, the Ellenberg–Gijswijt slice-rank cap-set bound `O(((23 / 25) p) ^ n)`
   is exponentially stronger than any quasipolynomial bound. Conversely, at `n = 1` (`ZMod p`),
   cap-set bounds are vacuous (`> p`), whereas `card_le_kelleyMeka_of_threeAPFree_zmod` is
@@ -317,6 +317,7 @@ lemma div_le_two_mul_of_half_div_le {a b c : ℝ} (hb : 0 < b) (hc : 0 < c)
 
 /-! ### Section 1: Group Structure, Torus Norm, Characters, and Fourier Analysis -/
 
+/-- The residue of the rounded-up half modulus, inverse to two for odd moduli. -/
 def halfMod (M : ℕ) : ZMod M := (((M + 1) / 2 : ℕ) : ZMod M)
 
 lemma two_mul_halfMod {M : ℕ} (hodd : Odd M) : (2 : ZMod M) * halfMod M = 1 := by
@@ -330,8 +331,10 @@ lemma two_mul_halfMod {M : ℕ} (hodd : Odd M) : (2 : ZMod M) * halfMod M = 1 :=
     ring
   rw [hcast, Nat.cast_add, ZMod.natCast_self, zero_add, Nat.cast_one]
 
+/-- Multiply every coordinate by `halfMod`. -/
 def halfG {n M : ℕ} (x : Vec n M) : Vec n M := fun i => halfMod M * x i
 
+/-- Doubling in the additive group. -/
 def twiceG {n M : ℕ} (x : Vec n M) : Vec n M := x + x
 
 lemma halfG_twiceG {n M : ℕ} (hodd : Odd M) (x : Vec n M) : halfG (twiceG x) = x := by
@@ -346,6 +349,7 @@ lemma twiceG_halfG {n M : ℕ} (hodd : Odd M) (x : Vec n M) : twiceG (halfG x) =
   have h2 : halfMod M * x i + halfMod M * x i = (2 * halfMod M) * x i := by ring
   rw [h2, two_mul_halfMod hodd, one_mul]
 
+/-- Doubling as a permutation for odd modulus. -/
 def twiceEquiv {n M : ℕ} (hodd : Odd M) : Vec n M ≃ Vec n M where
   toFun := twiceG
   invFun := halfG
@@ -441,15 +445,19 @@ lemma fourier_eq_sum {n M : ℕ} [NeZero M] (φ : Vec n M → ℝ) (γ : Vec n M
   rw [fourier, Cslib.Fourier.fourierCoeff_eq_inv_mul_sum, TorusBohr.card_vec, Nat.cast_pow,
     ← mul_assoc, mul_inv_cancel₀ hM, one_mul]
 
+/-- Unnormalized convolution on the finite group. -/
 def convG {n M : ℕ} [NeZero M] (φ ψ : Vec n M → ℝ) (x : Vec n M) : ℝ :=
   ∑ y : Vec n M, φ y * ψ (x - y)
 
+/-- Correlation summed over the finite group. -/
 def corrG {n M : ℕ} [NeZero M] (φ ψ : Vec n M → ℝ) (z : Vec n M) : ℝ :=
   ∑ y : Vec n M, φ (y + z) * ψ y
 
+/-- Uniform mass function supported on a finite set. -/
 noncomputable def indProb {n M : ℕ} (S : Finset (Vec n M)) (x : Vec n M) : ℝ :=
   if x ∈ S then 1 / (S.card : ℝ) else 0
 
+/-- Convolution powers starting with the point mass at zero. -/
 def convPow {n M : ℕ} [NeZero M] (μ : Vec n M → ℝ) : ℕ → (Vec n M → ℝ)
   | 0 => fun x => if x = 0 then 1 else 0
   | k + 1 => convG (convPow μ k) μ
@@ -785,10 +793,12 @@ lemma isRegularBohr_image_halfG {n M : ℕ} [NeZero M] (hodd : Odd M)
 
 /-! ### Section 3: Lemma 2.2. Three-Scale Alignment & Shift-Before-Hölder Lifting -/
 
+/-- Correlation divided by the cardinality of the reference set. -/
 noncomputable def corrB {n M : ℕ} [NeZero M] (B : Finset (Vec n M))
     (g h : Vec n M → ℝ) (z : Vec n M) : ℝ :=
   (1 / (B.card : ℝ)) * corrG g h z
 
+/-- Convolution divided by the cardinality of the reference set. -/
 noncomputable def convB {n M : ℕ} [NeZero M] (B : Finset (Vec n M))
     (g h : Vec n M → ℝ) (w : Vec n M) : ℝ :=
   (1 / (B.card : ℝ)) * convG g h w
@@ -4550,7 +4560,7 @@ lemma density_increment_step {n M : ℕ} [NeZero M] (hodd : Odd M)
   have hlog_ρ2 : Real.logb 2 (ρ / ρ₂) < 34 + 89 * L₀ := by
     norm_num at hlog_ρ2_raw
     linarith only [hlog_ρ2_raw]
-  -- Check small-set guard **(HB)**: if `α ^ 2 * |B₂| < 32`, return termination (Left).
+  -- Check small-set guard (HB): if `α ^ 2 * |B₂| < 32`, return termination (Left).
   by_cases hHB : 32 ≤ α ^ 2 * ((bohr Γ ρ₂).card : ℝ)
   · right
     obtain ⟨ρ₃, ⟨_, hρ₃_hi⟩, hreg₃, hlog_ρ3_raw⟩ :=
@@ -4775,7 +4785,7 @@ namespace Cslib.Combinatorics.Additive
 
 open Finset Real
 
-/-- **1. Master explicit-constant Kelley–Meka / Bloom–Sisask exponent-`1/9` threshold** on
+/-- 1. Master explicit-constant Kelley–Meka / Bloom–Sisask exponent-`1/9` threshold on
 `Fin n → ZMod M`, holding uniformly for every `n : ℕ` and every odd `M : ℕ` (prime or composite,
 zero `O(·)` constants; `2 ^ 117 = (2 ^ 13) ^ 9`). -/
 theorem logb_card_lt_kelleyMeka_of_threeAPFree {n M : ℕ} (hodd : Odd M)
@@ -4785,7 +4795,7 @@ theorem logb_card_lt_kelleyMeka_of_threeAPFree {n M : ℕ} (hodd : Odd M)
       (2 : ℝ) ^ 117 * (Real.logb 2 (2 * (M : ℝ) ^ n / (A.card : ℝ))) ^ 9 :=
   KelleyMekaInternal.master_kelleyMeka_threshold hodd hA hfree
 
-/-- **2. Explicit quasipolynomial 3-AP upper bound on `Fin n → ZMod M`** (`∀ n : ℕ, ∀ odd M : ℕ`,
+/-- 2. Explicit quasipolynomial 3-AP upper bound on `Fin n → ZMod M` (`∀ n : ℕ, ∀ odd M : ℕ`,
 uniform in both `n` and `M`). -/
 theorem card_le_kelleyMeka_of_threeAPFree_pi {n M : ℕ} (hodd : Odd M)
     {A : Finset (Fin n → ZMod M)}
@@ -4850,7 +4860,7 @@ theorem card_le_kelleyMeka_of_threeAPFree_pi {n M : ℕ} (hodd : Odd M)
       (A.card : ℝ) = 2 * G * ((A.card : ℝ) / (2 * G)) := by field_simp [hM_pos.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_left h2L (by positivity)
 
-/-- **3. Explicit quasipolynomial 3-AP upper bound on cyclic groups `ZMod M`** (`∀ odd M : ℕ`). -/
+/-- 3. Explicit quasipolynomial 3-AP upper bound on cyclic groups `ZMod M` (`∀ odd M : ℕ`). -/
 theorem card_le_kelleyMeka_of_threeAPFree_zmod {M : ℕ} (hodd : Odd M)
     {A : Finset (ZMod M)} (hfree : ThreeAPFree (A : Set (ZMod M))) :
     (A.card : ℝ) ≤ 2 * (M : ℝ) *
@@ -4869,7 +4879,7 @@ theorem card_le_kelleyMeka_of_threeAPFree_zmod {M : ℕ} (hodd : Odd M)
   have hpi := card_le_kelleyMeka_of_threeAPFree_pi (n := 1) hodd hfree'
   simpa only [hcard, pow_one] using hpi
 
-/-- **4. Explicit Kelley–Meka / Bloom–Sisask exponent-`1/9` quasipolynomial Roth theorem on `ℕ`**
+/-- 4. Explicit Kelley–Meka / Bloom–Sisask exponent-`1/9` quasipolynomial Roth theorem on `ℕ`
 (valid for every `N : ℕ` with zero side conditions, using Mathlib's canonical `ThreeAPFree` and
 `rothNumberNat`; strictly `< N` for all `N` with `log₂ N ≥ 2 ^ 135`). -/
 theorem card_le_kelleyMeka_of_threeAPFree {N : ℕ} {A : Finset ℕ}
@@ -4934,7 +4944,7 @@ theorem card_le_kelleyMeka_of_threeAPFree {N : ℕ} {A : Finset ℕ}
       _ = 4 * (N : ℝ) *
             (2 : ℝ) ^ (-((2 : ℝ) ^ (-13 : ℤ) * (Real.logb 2 (N : ℝ)) ^ ((1 : ℝ) / 9))) := by ring
 
-/-- **5. Explicit quasipolynomial Roth bound on Mathlib's `rothNumberNat N`** (`∀ N : ℕ`, zero
+/-- 5. Explicit quasipolynomial Roth bound on Mathlib's `rothNumberNat N` (`∀ N : ℕ`, zero
 side conditions). -/
 theorem rothNumberNat_le_kelleyMeka (N : ℕ) :
     (rothNumberNat N : ℝ) ≤ 4 * (N : ℝ) *

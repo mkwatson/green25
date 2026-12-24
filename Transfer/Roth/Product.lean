@@ -134,7 +134,7 @@ theorem zmodPiChar_sub_left (α β x : ι → ZMod r) :
 
 variable [DecidableEq ι]
 
-/-- **Plancherel autocorrelation identity** on `ι → ZMod r` indexed by frequency vectors. -/
+/-- Plancherel autocorrelation identity on `ι → ZMod r` indexed by frequency vectors. -/
 theorem expect_translate_mul_conj_zmodPiChar (f : (ι → ZMod r) → ℂ) (z₁ z₂ : ι → ZMod r) :
     𝔼 u : ι → ZMod r, f (u + z₁) * conj (f (u + z₂)) =
       ∑ α : ι → ZMod r, ((‖fourierCoeff f (zmodPiChar α)‖ ^ 2 : ℝ) : ℂ) *
@@ -155,12 +155,12 @@ theorem sum_zmodPiChar (α : ι → ZMod r) :
       if α = 0 then (Fintype.card (ι → ZMod r) : ℂ) else 0 := by
   simpa only [AddEquiv.map_eq_zero_iff] using AddChar.sum_eq_ite (zmodPiChar α)
 
-/-- **Fourier inversion** on `ι → ZMod r`, indexed by frequency vectors `α : ι → ZMod r`. -/
+/-- Fourier inversion on `ι → ZMod r`, indexed by frequency vectors `α : ι → ZMod r`. -/
 theorem sum_fourierCoeff_mul_zmodPiChar (f : (ι → ZMod r) → ℂ) (x : ι → ZMod r) :
     ∑ α : ι → ZMod r, fourierCoeff f (zmodPiChar α) * zmodPiChar α x = f x :=
   (Fintype.sum_equiv zmodPiChar.toEquiv _ _ fun _ => rfl).trans (sum_fourierCoeff_mul_char f x)
 
-/-- **Parseval identity** on `ι → ZMod r`, indexed by frequency vectors `α : ι → ZMod r`. -/
+/-- Parseval identity on `ι → ZMod r`, indexed by frequency vectors `α : ι → ZMod r`. -/
 theorem sum_norm_sq_fourierCoeff_zmodPiChar (f : (ι → ZMod r) → ℂ) :
     ∑ α : ι → ZMod r, ‖fourierCoeff f (zmodPiChar α)‖ ^ 2 = 𝔼 x : ι → ZMod r, ‖f x‖ ^ 2 :=
   (Fintype.sum_equiv zmodPiChar.toEquiv _ _ fun _ => rfl).trans (sum_norm_sq_fourierCoeff f)
@@ -252,7 +252,7 @@ theorem fourierTail_le_one {f : (ι → ZMod r) → ℂ} (hf : ∀ x, ‖f x‖ 
           simpa only [one_pow] using pow_le_pow_left₀ (norm_nonneg _) (hf x) 2
     _ = (Fintype.card (ι → ZMod r) : ℝ) := by simp
 
-/-- **Fourier coefficients of a restriction**: fixing coordinates outside `J` to `z` collects all
+/-- Fourier coefficients of a restriction: fixing coordinates outside `J` to `z` collects all
 frequencies `α` agreeing with `β` on `J`, twisted by `χ_{α|_{Jᶜ}}(z)`. -/
 theorem fourierCoeff_piecewise (f : (ι → ZMod r) → ℂ) (J : Finset ι) (z β : ι → ZMod r) :
     fourierCoeff (fun x => f (J.piecewise x z)) (zmodPiChar β) =

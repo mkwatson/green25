@@ -34,7 +34,7 @@ namespace Finset
 
 variable {α : Type*}
 
-/-- **Markov's inequality** for a nonnegative `Finset` sum: if `0 ≤ f x` on `s` and `m ≤ f x`
+/-- Markov's inequality for a nonnegative `Finset` sum: if `0 ≤ f x` on `s` and `m ≤ f x`
 whenever `x ∈ s` satisfies `p x`, then `#{x ∈ s | p x} * m ≤ ∑ x ∈ s, f x`. -/
 theorem card_filter_mul_le_sum {R : Type*} [Semiring R] [PartialOrder R] [IsOrderedAddMonoid R]
     (s : Finset α) (p : α → Prop) [DecidablePred p] (f : α → R) {m : R}
@@ -45,14 +45,14 @@ theorem card_filter_mul_le_sum {R : Type*} [Semiring R] [PartialOrder R] [IsOrde
     hm x (mem_filter.mp hx).1 (mem_filter.mp hx).2).trans
     (sum_le_sum_of_subset_of_nonneg (filter_subset p s) fun x hx _ => hf x hx)
 
-/-- **Markov's inequality** for a `Finset` sum: if `m ≤ f x` whenever `x ∈ s` satisfies `p x`,
+/-- Markov's inequality for a `Finset` sum: if `m ≤ f x` whenever `x ∈ s` satisfies `p x`,
 then `m * #{x ∈ s | p x} ≤ ∑ x ∈ s, f x`. -/
 theorem mul_card_filter_le_sum (s : Finset α) (p : α → Prop) [DecidablePred p] (f : α → ℕ)
     {m : ℕ} (hm : ∀ x ∈ s, p x → m ≤ f x) :
     m * #{x ∈ s | p x} ≤ ∑ x ∈ s, f x :=
   Nat.mul_comm _ _ ▸ s.card_filter_mul_le_sum p f (fun _ _ => Nat.zero_le _) hm
 
-/-- **Few draws retain many members of a sparse set** (Markov's inequality). Let every member
+/-- Few draws retain many members of a sparse set (Markov's inequality). Let every member
 `w ≠ x` of `D` be retained on at most a `p` fraction of the draws in `S`. Then at most a
 `(1 + p #D) / K` fraction of the draws retain `K > 0` members of `D`. The vertex `x` itself
 contributes at most one per draw. -/

@@ -39,7 +39,8 @@ open Finset
 namespace Green25
 
 /--
-For which values of $k$ is the following true: whenever we partition $[N] = A_1 \cup \dots \cup A_k$,
+For which values of $k$ is the following true: whenever we partition $[N] =
+A_1 \cup \dots \cup A_k$,
 $\left|\bigcup^k_{i=1} (A_i \hat{+} A_i)\right| \geq \frac{1}{10} N$?
 -/
 def Property25 (k N : ℕ) : Prop :=
@@ -54,34 +55,34 @@ lemma sum_eq {s : Finset ℕ} (P : Finpartition s) :
 /-- Delete the diagonal entries which have an off-diagonal witness, in any class.
 The remaining entries in a fixed row give a progression-free set. -/
 theorem deletion {s : Finset ℕ} (P : Finpartition s) (A : Finset ℕ) (hA : A ∈ P.parts) :
-    ThreeAPFree (↑(A.filter fun x => x+x ∉ Transfer.sums P) : Set ℕ) := by
+    ThreeAPFree (↑(A.filter fun x => x + x ∉ Transfer.sums P) : Set ℕ) := by
   intro x hx y hy z hz h
-  obtain ⟨hx',_⟩ := mem_filter.mp hx
-  obtain ⟨_,hy'⟩ := mem_filter.mp hy
-  obtain ⟨hz',_⟩ := mem_filter.mp hz
+  obtain ⟨hx', _⟩ := mem_filter.mp hx
+  obtain ⟨_, hy'⟩ := mem_filter.mp hy
+  obtain ⟨hz', _⟩ := mem_filter.mp hz
   by_contra hn
   have hne : x ≠ z := by omega
-  exact hy' (mem_biUnion.mpr ⟨A,hA,mem_image.mpr
-    ⟨(x,z),mem_offDiag.mpr ⟨hx',hz',hne⟩,h⟩⟩)
+  exact hy' (mem_biUnion.mpr ⟨A, hA, mem_image.mpr
+    ⟨(x, z), mem_offDiag.mpr ⟨hx', hz', hne⟩, h⟩⟩)
 
 /-- Xie and Huang's count with the actual Roth number of each class. -/
 theorem count {s : Finset ℕ} (P : Finpartition s) :
     #s ≤ #(Transfer.sums P) + ∑ A ∈ P.parts, addRothNumber A := by
   let U := Transfer.sums P
-  let F := fun A : Finset ℕ => A.filter fun x => x+x ∉ U
-  let D := s.filter fun x => x+x ∈ U
+  let F := fun A : Finset ℕ => A.filter fun x => x + x ∉ U
+  let D := s.filter fun x => x + x ∈ U
   have hd : #D ≤ #U := by
-    have hi : Set.InjOn (fun x : ℕ => x+x) D := by intro x _ y _ h; dsimp at h; omega
+    have hi : Set.InjOn (fun x : ℕ => x + x) D := by intro x _ y _ h; dsimp at h; omega
     rw [← card_image_iff.mpr hi]
     exact card_le_card (by
       intro u hu
-      obtain ⟨x,hx,rfl⟩ := mem_image.mp hu
+      obtain ⟨x, hx, rfl⟩ := mem_image.mp hu
       exact (mem_filter.mp hx).2)
   have hb : F s ⊆ P.parts.biUnion F := by
     intro x hx
-    obtain ⟨hx,hn⟩ := mem_filter.mp hx
-    obtain ⟨A,hA,hx⟩ := P.exists_mem hx
-    exact mem_biUnion.mpr ⟨A,hA,mem_filter.mpr ⟨hx,hn⟩⟩
+    obtain ⟨hx, hn⟩ := mem_filter.mp hx
+    obtain ⟨A, hA, hx⟩ := P.exists_mem hx
+    exact mem_biUnion.mpr ⟨A, hA, mem_filter.mpr ⟨hx, hn⟩⟩
   have hc : #D + #(F s) = #s := card_filter_add_card_filter_not _
   exact hc.ge.trans (Nat.add_le_add hd ((card_le_card hb).trans
     (card_biUnion_le.trans (sum_le_sum fun A hA =>
@@ -90,7 +91,7 @@ theorem count {s : Finset ℕ} (P : Finpartition s) :
 theorem roth {N : ℕ} (P : Finpartition (Icc 1 N)) :
     N ≤ #(P.parts.biUnion Finset.restrictedSumset) + #P.parts * rothNumberNat N := by
   have h : addRothNumber (Icc 1 N) = rothNumberNat N := by
-    rw [← Ico_add_one_right_eq_Icc,addRothNumber_Ico]
+    rw [← Ico_add_one_right_eq_Icc, addRothNumber_Ico]
     simp
   have h' := count P
   simp only [Nat.card_Icc, Nat.add_sub_cancel] at h'

@@ -182,7 +182,7 @@ theorem norm_fourierCoeff_le {f : G → ℂ} {M : ℝ} (hf : ∀ x, ‖f x‖ �
     _ = M := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, inv_mul_cancel_left₀ hcard.ne']
 
-/-- **Fourier inversion** over any finite abelian group `G`: `∑ χ, f̂(χ) * χ x = f x`. -/
+/-- Fourier inversion over any finite abelian group `G`: `∑ χ, f̂(χ) * χ x = f x`. -/
 theorem sum_fourierCoeff_mul_char (f : G → ℂ) (x : G) :
     ∑ χ : AddChar G ℂ, fourierCoeff f χ * χ x = f x :=
   congrFun (fourierCoeff.symm_apply_apply f) x
@@ -192,7 +192,7 @@ theorem fourierCoeff_sum_mul_char (g : AddChar G ℂ → ℂ) (χ : AddChar G �
     fourierCoeff (fun x => ∑ ψ : AddChar G ℂ, g ψ * ψ x) χ = g χ :=
   congrFun (fourierCoeff.apply_symm_apply g) χ
 
-/-- **Plancherel identity** over any finite abelian group `G`:
+/-- Plancherel identity over any finite abelian group `G`:
 `∑ χ, f̂(χ) * conj (ĝ(χ)) = 𝔼 x, f x * conj (g x)`. -/
 theorem sum_fourierCoeff_mul_conj (f g : G → ℂ) :
     ∑ χ : AddChar G ℂ, fourierCoeff f χ * conj (fourierCoeff g χ) =
@@ -210,7 +210,7 @@ theorem sum_fourierCoeff_mul_conj (f g : G → ℂ) :
   congr 1
   exact Finset.sum_congr rfl fun x _ => by rw [map_mul, Complex.conj_conj, mul_comm]
 
-/-- **Plancherel autocorrelation identity** over any finite abelian group `G`:
+/-- Plancherel autocorrelation identity over any finite abelian group `G`:
 `𝔼 u, f (u + z₁) * conj (f (u + z₂)) = ∑ χ, ‖f̂(χ)‖² * (χ z₁ * conj (χ z₂))`. -/
 theorem expect_translate_mul_conj (f : G → ℂ) (z₁ z₂ : G) :
     𝔼 u : G, f (u + z₁) * conj (f (u + z₂)) =
@@ -221,7 +221,7 @@ theorem expect_translate_mul_conj (f : G → ℂ) (z₁ z₂ : G) :
     ← Complex.mul_conj]
   ring
 
-/-- **Parseval identity** over any finite abelian group `G`:
+/-- Parseval identity over any finite abelian group `G`:
 `∑ χ, ‖f̂(χ)‖² = 𝔼 x, ‖f x‖²`. -/
 theorem sum_norm_sq_fourierCoeff (f : G → ℂ) :
     ∑ χ : AddChar G ℂ, ‖fourierCoeff f χ‖ ^ 2 = 𝔼 x : G, ‖f x‖ ^ 2 := by

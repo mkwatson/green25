@@ -2,8 +2,8 @@ version: "v0.4"
 project:
   name: "A subpower upper bound for Green's Problem 25"
   description: >-
-    PROVED in Lean. For a partition of {1,...,N}, let U be the union of all sums
-    of distinct elements of a common part. Put L = floor(log₂ N) and
+    For a partition of {1,...,N}, let U consist of the sums of two
+    distinct elements in the same part. Put L = floor(log₂ N) and
     t = floor(log₂ L). When L ≥ 2^40 there is a nonnegative integer b with
     b³ ≤ 512 L² t and 2^b ≤ N such that every k between 2^b and N admits a
     partition into exactly k nonempty parts with 10|U| < N. Thus the first

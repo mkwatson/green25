@@ -819,7 +819,6 @@ where
     | some px, none => some <$> mkCongrFun (← mkCongrArg binOp px) y
     | none, some py => some <$> mkCongrArg (mkApp binOp x) py
     | some px, some py => some <$> mkCongr (← mkCongrArg binOp px) py
-
   pushSum (e : Expr) (collapseConst : Bool) (fuel : Nat) :
       SRM (Expr × Option Expr × Bool) := do
     if fuel == 0 then return (e, none, hasFinsetSum e)
@@ -921,7 +920,6 @@ where
           (chainProofU uβ β e1 smulE res (some pfConst) p2?), h2)
       return (e1, p1?, true)
     | _ => return (e, none, hasFinsetSum e)
-
   pushMulPost (e α₁ α₂ α₃ hMulInst a b : Expr) (ha hb collapseConst : Bool) (fuel : Nat) :
       SRM (Expr × Option Expr × Bool) := do
     let β := stripBetaAnnotations α₃
@@ -954,7 +952,6 @@ where
         let (res, p2?, h2) ← pushSum rhs collapseConst (fuel - 1)
         return (res, chainProofU u β e rhs res (some pf) p2?, h2)
     return (e, none, ha || hb)
-
   pushDivPost (e α₁ α₂ α₃ hDivInst a b : Expr) (ha hb collapseConst : Bool) (fuel : Nat) :
       SRM (Expr × Option Expr × Bool) := do
     if !ha then return (e, none, hb)

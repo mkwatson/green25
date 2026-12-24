@@ -22,7 +22,7 @@ namespace Finset
 
 variable {ι : Type*}
 
-/-- **Hölder's inequality** for averages over a finset: for `f`, `g` nonnegative on `s` and Hölder
+/-- Hölder's inequality for averages over a finset: for `f`, `g` nonnegative on `s` and Hölder
 conjugate exponents `p`, `q`,
 `𝔼_s f g ≤ (𝔼_s f ^ p) ^ (1 / p) (𝔼_s g ^ q) ^ (1 / q)`. -/
 theorem expect_mul_le_rpow_mul_rpow (s : Finset ι) {f g : ι → ℝ} (hf : ∀ i ∈ s, 0 ≤ f i)
@@ -37,7 +37,7 @@ theorem expect_mul_le_rpow_mul_rpow (s : Finset ι) {f g : ι → ℝ} (hf : ∀
       div_mul_div_comm, ← Real.rpow_add hN, hpq.one_div_add_one_div, one_div_one, Real.rpow_one]
     exact div_le_div_of_nonneg_right (Real.inner_le_Lp_mul_Lq_of_nonneg s hpq hf hg) hN.le
 
-/-- **Log-convexity of moments** for averages over a finset: for `f` nonnegative on `s`,
+/-- Log-convexity of moments for averages over a finset: for `f` nonnegative on `s`,
 `0 < θ < 1` and `p, q ≥ 0`, `𝔼_s f ^ (θ p + (1 - θ) q) ≤ (𝔼_s f ^ p) ^ θ (𝔼_s f ^ q) ^ (1 - θ)`.
 This is Hölder's inequality with the exponents `1 / θ` and `1 / (1 - θ)`. -/
 theorem expect_rpow_le_rpow_mul_rpow (s : Finset ι) {f : ι → ℝ} (hf : ∀ i ∈ s, 0 ≤ f i)
