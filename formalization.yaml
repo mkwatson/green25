@@ -29,12 +29,14 @@ sources:
     relationship: adapts
     location: "NOTE.md, Section 1"
     note: >-
-      Earlier note by the same author. It obtains the same asymptotic order
-      from L = 10 · 2^40 by a covering argument within one distance range.
-      The submitted construction reuses that covering argument. The
-      formalization extends the bound to L ≥ 2^40, makes the dependence on
-      the class count cubic by separating short pairs first, and proves
-      failure for every admissible class count above the cutoff.
+      Earlier note by the same author. It already obtains the same
+      asymptotic order from L = 10 · 2^40, for every class count above its
+      cutoff, by a covering argument within one distance range. The
+      submitted construction reuses that covering argument. The selected
+      theorem adds the explicit bound log₂ K(N) ≤ 8 L^(2/3) t^(1/3) and
+      lowers the starting threshold to L ≥ 2^40. The cubic dependence on the
+      class count, obtained by separating short pairs first, is the separate
+      Theorem 2 of GREEN25.pdf.
   - title: "100 open problems"
     authors: ["Ben Green"]
     id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.25"
